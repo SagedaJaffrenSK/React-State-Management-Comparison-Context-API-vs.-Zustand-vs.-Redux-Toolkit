@@ -1,0 +1,77 @@
+:root {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-light: #334155;
+  --text: #f1f5f9;
+  --text-dim: #94a3b8;
+  --accent: #6366f1;
+  --accent-hover: #818cf8;
+  --success: #22c55e;
+  --border: #334155;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+[data-theme='light'] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-light: #f1f5f9;
+  --text: #0f172a;
+  --text-dim: #64748b;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); transition: background .2s, color .2s; }
+.app { min-height: 100vh; }
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 1.5rem; background: var(--surface); border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 10;
+}
+.header h1 { font-size: 1.1rem; margin: 0; }
+.header-right { display: flex; align-items: center; gap: 1rem; }
+.badge {
+  background: var(--accent); color: white; border-radius: 999px;
+  padding: .15rem .55rem; font-size: .75rem; font-weight: 600;
+}
+.cart-btn, .theme-btn {
+  background: var(--surface-light); border: 1px solid var(--border); color: var(--text);
+  border-radius: 8px; padding: .5rem .9rem; cursor: pointer; font-size: .85rem;
+}
+.cart-btn:hover, .theme-btn:hover { background: var(--accent); color: white; }
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem; padding: 1.5rem;
+}
+.card {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 1rem; display: flex; flex-direction: column; gap: .5rem;
+}
+.card .emoji { font-size: 2.5rem; }
+.card .price { color: var(--text-dim); font-size: .9rem; }
+.card button {
+  margin-top: auto; background: var(--accent); color: white; border: none;
+  border-radius: 8px; padding: .5rem; cursor: pointer; font-weight: 600;
+}
+.card button:hover { background: var(--accent-hover); }
+.card button.added { background: var(--success); }
+.render-count {
+  color: var(--text-dim); font-size: .65rem; opacity: .7;
+}
+.sidebar {
+  position: fixed; top: 0; right: 0; height: 100vh; width: 320px;
+  background: var(--surface); border-left: 1px solid var(--border);
+  transform: translateX(100%); transition: transform .25s ease; z-index: 20;
+  display: flex; flex-direction: column; padding: 1rem;
+}
+.sidebar.open { transform: translateX(0); }
+.sidebar-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: .6rem 0; border-bottom: 1px solid var(--border); font-size: .85rem;
+}
+.sidebar-item button {
+  background: none; border: 1px solid var(--border); color: var(--text);
+  border-radius: 6px; width: 22px; height: 22px; cursor: pointer;
+}
+.summary { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--border); font-weight: 600; }
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 15;
+}
